@@ -1,77 +1,3 @@
-# #blockchain application
-
-# from flask import Flask, render_template, request, redirect, url_for
-# import sqlite3, datetime
-
-
-# app = Flask(__name__)
-
-# @app.route("/", methods=["GET","POST"])
-# def index():
-#     return(render_template("index.html"))
-
-# @app.route("/main", methods=["GET","POST"])
-# def main():
-#     name = request.form.get("q")
-#     t = datetime.datetime.now()
-#     conn = sqlite3.connect('user.db')
-#     c = conn.cursor()
-#     # Insert the record
-#     c.execute('INSERT INTO user (name,timestamp) VALUES(?,?)',(name,t))
-#     conn.commit()
-#     c.close()
-#     conn.close()
-
-#     return(render_template("main.html"))
-
-
-# @app.route("/transferMoney", methods=["GET","POST"])
-# def transferMoney():
-#     return(render_template("transferMoney.html"))
-
-
-# @app.route("/storeMoney", methods=["GET","POST"])
-# def storeMoney():
-#     return(render_template("storeMoney.html"))
-
-# @app.route("/invoice", methods=["GET","POST"])
-# def invoice():
-#     return(render_template("invoice.html"))
-
-
-# @app.route("/log", methods=["GET","POST"])
-# def log():
-
-#     conn = sqlite3.connect('user.db')
-#     c = conn.cursor()
-#     c.execute('''select * from user''')
-#     r=""
-#     for row in c:
-#         print(row)
-#         r = r + str(row)
-#     c.close()
-#     conn.close()
-#     return(render_template("log.html", r=r))
-
-# @app.route("/deleteLog", methods=["GET", "POST"])
-# def deleteLog():
-
-#     if request.method == "POST":
-
-#         # Delete all user log data
-#         user_log.clear()
-
-#         # Return to the user log page
-#         return redirect(url_for("log"), code=303)
-
-#     # Display the deletion confirmation page
-#     return render_template("delete_log.html")
-
-# if __name__ == "__main__":
-#     app.run()
-
-
-
 
 # Blockchain application
 
@@ -166,6 +92,11 @@ def deleteLog():
 
     # Display the deletion confirmation page
     return render_template("delete_log.html")
+
+# Voting page
+@app.route("/vote", methods=["GET", "POST"])
+def vote():
+    return render_template("vote.html")
 
 
 # Run the Flask application
