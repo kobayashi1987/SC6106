@@ -1,0 +1,22 @@
+<head>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+    <div class="container">
+
+        <h2>Delete User Log</h2>
+
+        <p>Are you sure you want to delete all log data?</p>
+
+        <form action="/deleteLog" method="post">
+            <input type="submit" value="Confirm Delete">
+        </form>
+
+        <form action="/log" method="get">
+            <input type="submit" value="Cancel">
+        </form>
+
+    </div>
+</body>
